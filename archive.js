@@ -92,6 +92,13 @@ function resetPage() {
   render();
 }
 
+function clearFilters() {
+  q.value = '';
+  year.value = '';
+  images.checked = false;
+  page = 0;
+}
+
 if (!Array.isArray(posts)) {
   status.textContent = '归档加载失败，请刷新页面。';
 } else {
@@ -102,7 +109,11 @@ if (!Array.isArray(posts)) {
     event.preventDefault();
     resetPage();
   });
-  form.addEventListener('reset', () => queueMicrotask(resetPage));
+  form.addEventListener('reset', event => {
+    event.preventDefault();
+    clearFilters();
+    render();
+  });
   q.addEventListener('input', event => {
     if (!event.isComposing) resetPage();
   });
@@ -120,8 +131,8 @@ if (!Array.isArray(posts)) {
     const id = location.hash.slice(1);
     if (!/^post-\d{4}$/.test(id)) return;
     if (!document.getElementById(id)) {
-      form.reset();
-      queueMicrotask(() => render(id));
+      clearFilters();
+      render(id);
     }
   });
   render(location.hash.slice(1));
