@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f3ed">
+  <meta name="description" content="不吃回锅香菜的微博备份，收录 2021 年 8 月至 2025 年 8 月的文字和配图。">
+  <title>不吃回锅香菜 · 微博归档</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./archive-data.js" defer></script>
+  <script src="./archive.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#entries">跳到归档正文</a>
+  <header class="masthead shell">
+    <a class="brand" href="./index.html">微博归档</a>
+    <a href="https://weibo.com/u/5770083884">账号主页 <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <h1 id="title"><span aria-hidden="true">@</span>不吃回锅香菜</h1>
+        <p class="period"><time datetime="2021-08-30">2021.08</time> — <time datetime="2025-08-15">2025.08</time></p>
+        <p class="summary">417 条微博 <span aria-hidden="true">·</span> 139 张配图</p>
+      </div>
+      <img class="cover" src="./assets/photo-000.webp" alt="" width="1600" height="906" fetchpriority="high">
+    </section>
+    <section id="entries" class="archive" aria-labelledby="archive-title" tabindex="-1">
+      <div class="section-heading">
+        <h2 id="archive-title">时间线</h2>
+        <p id="results-status" role="status" aria-live="polite"></p>
+      </div>
+      <form id="filters" hidden>
+        <label class="search">关键词 <input type="search" name="q" placeholder="搜索微博正文" autocomplete="off"></label>
+        <label>年份 <select name="year"><option value="">全部年份</option></select></label>
+        <label class="image-filter"><input type="checkbox" name="images">仅看有图</label>
+        <button type="reset">清除筛选</button>
+      </form>
+      <noscript><p>请启用 JavaScript 浏览这份归档。</p></noscript>
+      <ol class="timeline" id="posts"></ol>
+      <nav id="pages" class="pages" aria-label="分页" hidden>
+        <button id="prev" type="button">上一页</button>
+        <span id="page-number"></span>
+        <button id="next" type="button">下一页</button>
+      </nav>
+    </section>
+  </main>
+  <footer class="shell footer">
+    <p>备份于 <time datetime="2025-08-28">2025.08.28</time></p>
+    <a href="https://weibo.com/u/5770083884">查看微博主页 <span aria-hidden="true">↗</span></a>
+  </footer>
+  <template id="post">
+    <li class="timeline-row">
+      <article class="post">
+        <header class="post-meta">
+          <time></time>
+          <span class="location"></span>
+          <a class="permalink" aria-label="此条归档的链接">#</a>
+        </header>
+        <div class="post-body"></div>
+        <ul class="related" aria-label="附带链接" hidden></ul>
+      </article>
+    </li>
+  </template>
+</body>
+</html>
