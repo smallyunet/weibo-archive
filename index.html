@@ -18,16 +18,19 @@
       <p>2021.08–2025.08 · 417 条微博 · 139 张配图 · <a href="https://weibo.com/u/5770083884">微博主页</a></p>
     </header>
     <section id="entries" class="archive" aria-labelledby="archive-title" tabindex="-1">
-      <div class="section-heading">
-        <h2 id="archive-title">时间线</h2>
+      <div class="archive-tools">
+        <h2 id="archive-title" class="visually-hidden">时间线</h2>
         <p id="results-status" role="status" aria-live="polite"></p>
+        <details class="filter-panel" hidden>
+          <summary>搜索与筛选</summary>
+          <form id="filters">
+            <label class="search">关键词 <input type="search" name="q" placeholder="搜索微博正文" autocomplete="off"></label>
+            <label>年份 <select name="year"><option value="">全部年份</option></select></label>
+            <label class="image-filter"><input type="checkbox" name="images">仅看有图</label>
+            <button type="reset">清除筛选</button>
+          </form>
+        </details>
       </div>
-      <form id="filters" hidden>
-        <label class="search">关键词 <input type="search" name="q" placeholder="搜索微博正文" autocomplete="off"></label>
-        <label>年份 <select name="year"><option value="">全部年份</option></select></label>
-        <label class="image-filter"><input type="checkbox" name="images">仅看有图</label>
-        <button type="reset">清除筛选</button>
-      </form>
       <noscript><p>请启用 JavaScript 浏览这份归档。</p></noscript>
       <ol class="timeline" id="posts"></ol>
     </section>

@@ -79,7 +79,7 @@ if (!Array.isArray(posts)) {
 } else {
   const years = [...new Set(posts.map(post => post.date.slice(0, 4)))].sort().reverse();
   year.append(...years.map(value => new Option(value, value)));
-  form.hidden = false;
+  form.closest('.filter-panel').hidden = false;
   form.addEventListener('submit', event => {
     event.preventDefault();
     render();
