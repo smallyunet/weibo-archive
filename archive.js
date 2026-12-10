@@ -1,15 +1,9 @@
-const pageSize = 20;
 const posts = window.weiboArchive;
 const form = document.querySelector('#filters');
 const { q, year, images } = form.elements;
 const rows = document.querySelector('#posts');
 const template = document.querySelector('#post');
 const status = document.querySelector('#results-status');
-const pager = document.querySelector('#pages');
-const previous = document.querySelector('#prev');
-const next = document.querySelector('#next');
-const archive = document.querySelector('#entries');
-let page = 0;
 
 function makePost(post) {
   const fragment = template.content.cloneNode(true);
@@ -69,34 +63,15 @@ function render(targetId) {
     const text = post.blocks.map(block => block.text ?? '').join(' ').toLowerCase();
     return terms.every(term => text.includes(term));
   });
-  if (targetId) {
-    const target = matches.findIndex(post => post.id === targetId);
-    if (target >= 0) page = Math.floor(target / pageSize);
-  }
-  const pageCount = Math.max(1, Math.ceil(matches.length / pageSize));
-  page = Math.min(Math.max(0, page), pageCount - 1);
-  const start = page * pageSize;
-  rows.replaceChildren(...matches.slice(start, start + pageSize).map(makePost));
-  status.textContent = matches.length
-    ? '第 ' + (start + 1) + '–' + Math.min(start + pageSize, matches.length) + ' 条，共 ' + matches.length + ' 条'
-    : '没有符合条件的微博';
-  pager.hidden = pageCount <= 1;
-  previous.disabled = page === 0;
-  next.disabled = page === pageCount - 1;
-  document.querySelector('#page-number').textContent = (page + 1) + ' / ' + pageCount;
+  rows.replaceChildren(...matches.map(makePost));
+  status.textContent = matches.length ? '共 ' + matches.length + ' 条' : '没有符合条件的微博';
   if (targetId) document.getElementById(targetId)?.scrollIntoView();
-}
-
-function resetPage() {
-  page = 0;
-  render();
 }
 
 function clearFilters() {
   q.value = '';
   year.value = '';
   images.checked = false;
-  page = 0;
 }
 
 if (!Array.isArray(posts)) {
@@ -107,7 +82,7 @@ if (!Array.isArray(posts)) {
   form.hidden = false;
   form.addEventListener('submit', event => {
     event.preventDefault();
-    resetPage();
+    render();
   });
   form.addEventListener('reset', event => {
     event.preventDefault();
@@ -115,18 +90,11 @@ if (!Array.isArray(posts)) {
     render();
   });
   q.addEventListener('input', event => {
-    if (!event.isComposing) resetPage();
+    if (!event.isComposing) render();
   });
-  q.addEventListener('compositionend', resetPage);
-  year.addEventListener('change', resetPage);
-  images.addEventListener('change', resetPage);
-  for (const [button, step] of [[previous, -1], [next, 1]]) {
-    button.addEventListener('click', () => {
-      page += step;
-      render();
-      archive.focus();
-    });
-  }
+  q.addEventListener('compositionend', () => render());
+  year.addEventListener('change', () => render());
+  images.addEventListener('change', () => render());
   window.addEventListener('hashchange', () => {
     const id = location.hash.slice(1);
     if (!/^post-\d{4}$/.test(id)) return;
