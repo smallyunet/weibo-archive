@@ -57,9 +57,10 @@ function makePost(post) {
 
 function render(targetId) {
   const terms = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  // Small emoji and link icons in older posts are not photographs.
   const matches = posts.filter(post => {
     if (year.value && !post.date.startsWith(year.value + '-')) return false;
-    if (images.checked && !post.blocks.some(block => block.type === 'image')) return false;
+    if (images.checked && !post.blocks.some(block => block.type === 'image' && block.width > 60)) return false;
     const text = post.blocks.map(block => block.text ?? '').join(' ').toLowerCase();
     return terms.every(term => text.includes(term));
   });
