@@ -1832,6 +1832,10 @@ window.weiboArchive = [
       {
         "type": "text",
         "text": "Repost"
+      },
+      {
+        "type": "text",
+        "text": "（转发原文已不可见）"
       }
     ],
     "links": [
@@ -3661,6 +3665,10 @@ window.weiboArchive = [
       {
         "type": "text",
         "text": "转发并评论和抽奖"
+      },
+      {
+        "type": "text",
+        "text": "（转发原文已不可见）"
       }
     ],
     "links": [
@@ -3717,6 +3725,10 @@ window.weiboArchive = [
       {
         "type": "text",
         "text": "时间来到了2025年，龙哥的高科技眼镜进入筹备发布会的阶段"
+      },
+      {
+        "type": "text",
+        "text": "（转发原文已不可见）"
       }
     ],
     "links": [
@@ -3976,6 +3988,10 @@ window.weiboArchive = [
       {
         "type": "text",
         "text": "没看懂，图片本身就是一个链接，浏览器只是会把图片格式的链接渲染成图片"
+      },
+      {
+        "type": "text",
+        "text": "（转发原文已不可见）"
       }
     ],
     "links": [
@@ -4423,6 +4439,10 @@ window.weiboArchive = [
       {
         "type": "text",
         "text": "郭麒麟现在已经当老师了啊"
+      },
+      {
+        "type": "text",
+        "text": "（转发原文已不可见）"
       }
     ],
     "links": [
@@ -4444,6 +4464,10 @@ window.weiboArchive = [
       {
         "type": "text",
         "text": "更常见的情况是比翼双丑"
+      },
+      {
+        "type": "text",
+        "text": "（转发原文已不可见）"
       }
     ],
     "links": [
@@ -4804,6 +4828,10 @@ window.weiboArchive = [
       {
         "type": "text",
         "text": "希望有一天能不存在“地位”这种概念"
+      },
+      {
+        "type": "text",
+        "text": "（转发原文已不可见）"
       }
     ],
     "links": [
@@ -5324,6 +5352,10 @@ window.weiboArchive = [
         "src": "assets/photo-106.webp",
         "width": 36,
         "height": 36
+      },
+      {
+        "type": "text",
+        "text": "（转发原文已不可见）"
       }
     ],
     "links": [
@@ -6072,6 +6104,10 @@ window.weiboArchive = [
       {
         "type": "text",
         "text": "为了手机！"
+      },
+      {
+        "type": "text",
+        "text": "（转发原文已不可见）"
       }
     ],
     "links": [
@@ -6143,6 +6179,10 @@ window.weiboArchive = [
       {
         "type": "text",
         "text": "现实版 贝加庞克 来了"
+      },
+      {
+        "type": "text",
+        "text": "（转发原文已不可见）"
       }
     ],
     "links": [
@@ -7828,6 +7868,10 @@ window.weiboArchive = [
       {
         "type": "text",
         "text": "\"俄罗斯和美国本来就是一伙的\""
+      },
+      {
+        "type": "text",
+        "text": "（转发原文已不可见）"
       }
     ],
     "links": [
@@ -9163,6 +9207,10 @@ window.weiboArchive = [
       {
         "type": "text",
         "text": "意思是，类型系统有问题？"
+      },
+      {
+        "type": "text",
+        "text": "（转发原文已不可见）"
       }
     ],
     "links": [
@@ -9211,6 +9259,10 @@ window.weiboArchive = [
         "src": "assets/photo-167.webp",
         "width": 36,
         "height": 36
+      },
+      {
+        "type": "text",
+        "text": "（转发原文已不可见）"
       }
     ],
     "links": [
@@ -9868,6 +9920,10 @@ window.weiboArchive = [
       {
         "type": "text",
         "text": "抽奖"
+      },
+      {
+        "type": "text",
+        "text": "（转发原文已不可见）"
       }
     ],
     "links": [
