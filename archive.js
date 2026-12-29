@@ -29,10 +29,12 @@ function makePost(post) {
     const figure = document.createElement('figure');
     const link = document.createElement('a');
     const image = document.createElement('img');
-    link.href = block.src;
+    // New media paths may still have cached 404 responses from the initial deployment.
+    const src = block.src.startsWith('assets/post-') ? block.src + '?v=455' : block.src;
+    link.href = src;
     link.target = '_blank';
     link.rel = 'noopener';
-    image.src = block.src;
+    image.src = src;
     image.width = block.width;
     image.height = block.height;
     image.loading = 'lazy';
