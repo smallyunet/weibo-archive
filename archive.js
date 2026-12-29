@@ -1,52 +1,70 @@
 const posts = window.weiboArchive;
 const form = document.querySelector('#filters');
-const { q, year, images } = form.elements;
+const { q, images } = form.elements;
 const rows = document.querySelector('#posts');
 const template = document.querySelector('#post');
-const status = document.querySelector('#results-status');
+const statusText = document.querySelector('#results-status');
+const tabs = document.querySelector('#years');
+const viewer = document.querySelector('#viewer');
+const preview = viewer.querySelector('img');
+let year = '';
+let photos = [];
+let current = 0;
+
+// Older archives include small emoji and link icons.
+const isPhoto = block => block.type === 'image' && block.width > 60;
 
 function makePost(post) {
-  const fragment = template.content.cloneNode(true);
-  const item = fragment.querySelector('li');
+  const item = template.content.firstElementChild.cloneNode(true);
   item.id = post.id;
   const time = item.querySelector('time');
-  time.dateTime = post.date + 'T' + post.time + ':00';
-  time.textContent = post.date + ' ' + post.time;
-  const location = item.querySelector('.location');
-  location.textContent = post.location ?? '';
-  location.hidden = !post.location;
+  time.dateTime = post.date + 'T' + post.time + ':00+08:00';
+  time.textContent = post.date.replaceAll('-', '.') + '　' + post.time;
+  item.querySelector('.location').textContent = post.location ?? '';
   item.querySelector('.permalink').href = '#' + post.id;
   const body = item.querySelector('.post-body');
-  let pictureNumber = 0;
+  let gallery;
+  let number = 0;
   for (const block of post.blocks) {
     if (block.type === 'text') {
+      gallery = null;
       const paragraph = document.createElement('p');
       paragraph.textContent = block.text;
+      if (block.text.startsWith('@') && body.childElementCount) paragraph.className = 'quote';
       body.append(paragraph);
       continue;
     }
-    pictureNumber += 1;
-    const figure = document.createElement('figure');
-    const link = document.createElement('a');
     const image = document.createElement('img');
-    // New media paths may still have cached 404 responses from the initial deployment.
-    const src = block.src.startsWith('assets/post-') ? block.src + '?rev=48693b5' : block.src;
-    link.href = src;
-    link.target = '_blank';
-    link.rel = 'noopener';
-    image.src = src;
-    image.width = block.width;
-    image.height = block.height;
     image.loading = 'lazy';
     image.decoding = 'async';
-    image.alt = post.date + ' 的微博配图 ' + pictureNumber;
+    if (!isPhoto(block)) {
+      image.src = block.src;
+      image.alt = '';
+      image.className = 'icon';
+      body.append(image);
+      continue;
+    }
+    if (!gallery) {
+      gallery = document.createElement('div');
+      gallery.className = 'gallery';
+      body.append(gallery);
+    }
+    const link = document.createElement('a');
+    link.href = block.src + (block.src.startsWith('assets/post-') ? '?rev=48693b5' : '');
+    image.src = block.src.replace('assets/', 'thumbs/') + '.webp';
+    image.alt = post.date + ' 的微博配图 ' + (++number);
+    image.width = image.height = 320;
+    if (block.src.endsWith('.gif')) link.className = 'gif';
     link.append(image);
-    figure.append(link);
-    body.append(figure);
+    gallery.append(link);
   }
+  const source = item.querySelector('.source');
   const related = item.querySelector('.related');
-  related.hidden = !post.links.length;
   for (const entry of post.links) {
+    if (entry.label === '原微博') {
+      source.href = entry.url;
+      continue;
+    }
     const li = document.createElement('li');
     const link = document.createElement('a');
     link.href = entry.url;
@@ -54,57 +72,114 @@ function makePost(post) {
     li.append(link);
     related.append(li);
   }
-  return fragment;
+  return item;
 }
 
-function render(targetId) {
+function render() {
   const terms = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  // Small emoji and link icons in older posts are not photographs.
   const matches = posts.filter(post => {
-    if (year.value && !post.date.startsWith(year.value + '-')) return false;
-    if (images.checked && !post.blocks.some(block => block.type === 'image' && block.width > 60)) return false;
+    if (year && !post.date.startsWith(year)) return false;
+    if (images.checked && !post.blocks.some(isPhoto)) return false;
+    if (!terms.length) return true;
     const text = post.blocks.map(block => block.text ?? '').join(' ').toLowerCase();
     return terms.every(term => text.includes(term));
   });
   rows.replaceChildren(...matches.map(makePost));
-  status.textContent = matches.length ? '共 ' + matches.length + ' 条' : '没有符合条件的微博';
-  if (targetId) document.getElementById(targetId)?.scrollIntoView();
+  form.querySelector('button').hidden = !year && !q.value && !images.checked;
+  statusText.textContent = matches.length ? matches.length + ' 条' : '无匹配结果';
 }
 
-function clearFilters() {
-  q.value = '';
-  year.value = '';
-  images.checked = false;
+function navigate() {
+  const id = location.hash.slice(1);
+  const target = posts.find(post => post.id === id);
+  if (target && document.getElementById(id)) {
+    document.getElementById(id).scrollIntoView();
+    return;
+  }
+  if (target) {
+    year = target.date.slice(0, 4);
+    q.value = '';
+    images.checked = false;
+  } else {
+    year = /^20\d\d$/.test(id) ? id : '';
+  }
+  for (const tab of tabs.children) {
+    if (tab.hash === '#' + (year || 'all')) {
+      tab.setAttribute('aria-current', 'page');
+      tab.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+    } else tab.removeAttribute('aria-current');
+  }
+  render();
+  if (target) document.getElementById(id).scrollIntoView();
 }
+
+function showPhoto(index) {
+  current = (index + photos.length) % photos.length;
+  const photo = photos[current];
+  preview.alt = photo.firstElementChild.alt;
+  preview.src = photo.href;
+  document.querySelector('#original').href = photo.href;
+  document.querySelector('#counter').textContent = (current + 1) + ' / ' + photos.length;
+  for (const button of viewer.querySelectorAll('.controls button')) button.hidden = photos.length === 1;
+}
+
+rows.addEventListener('click', event => {
+  const photo = event.target.closest('.gallery a');
+  if (!photo || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  photos = [...photo.closest('article').querySelectorAll('.gallery a')];
+  showPhoto(photos.indexOf(photo));
+  viewer.showModal();
+});
+document.querySelector('#prev').onclick = () => showPhoto(current - 1);
+document.querySelector('#next').onclick = () => showPhoto(current + 1);
+viewer.querySelector('.close').onclick = () => viewer.close();
+viewer.onclick = event => {
+  if (event.target === viewer || event.target.matches('.stage')) viewer.close();
+};
+viewer.onkeydown = event => {
+  if (event.key === 'ArrowLeft') showPhoto(current - 1);
+  if (event.key === 'ArrowRight') showPhoto(current + 1);
+};
+viewer.onclose = () => {
+  preview.removeAttribute('src');
+  photos = [];
+};
+
+let startTouch;
+viewer.ontouchstart = event => {
+  startTouch = event.touches.length === 1 ? event.touches[0] : null;
+};
+viewer.ontouchend = event => {
+  if (!startTouch || photos.length < 2 || window.visualViewport?.scale > 1) return;
+  const dx = event.changedTouches[0].clientX - startTouch.clientX;
+  const dy = event.changedTouches[0].clientY - startTouch.clientY;
+  if (Math.abs(dx) > Math.max(55, Math.abs(dy) * 1.5)) showPhoto(current + (dx < 0 ? 1 : -1));
+};
 
 if (!Array.isArray(posts)) {
-  status.textContent = '归档加载失败，请刷新页面。';
+  rows.textContent = '归档加载失败，请刷新页面。';
 } else {
   const years = [...new Set(posts.map(post => post.date.slice(0, 4)))].sort().reverse();
-  year.append(...years.map(value => new Option(value, value)));
-  form.closest('.filter-panel').hidden = false;
-  form.addEventListener('submit', event => {
+  for (const value of ['all', ...years]) {
+    const tab = document.createElement('a');
+    tab.href = '#' + value;
+    tab.textContent = value === 'all' ? '全部' : value;
+    tabs.append(tab);
+  }
+  form.hidden = false;
+  form.onsubmit = event => event.preventDefault();
+  form.onreset = event => {
     event.preventDefault();
-    render();
-  });
-  form.addEventListener('reset', event => {
-    event.preventDefault();
-    clearFilters();
-    render();
-  });
-  q.addEventListener('input', event => {
-    if (!event.isComposing) render();
-  });
-  q.addEventListener('compositionend', () => render());
-  year.addEventListener('change', () => render());
-  images.addEventListener('change', () => render());
-  window.addEventListener('hashchange', () => {
-    const id = location.hash.slice(1);
-    if (!/^post-\d{4}$/.test(id)) return;
-    if (!document.getElementById(id)) {
-      clearFilters();
-      render(id);
-    }
-  });
-  render(location.hash.slice(1));
+    q.value = '';
+    images.checked = false;
+    history.replaceState(null, '', '#all');
+    navigate();
+  };
+  q.oninput = event => { if (!event.isComposing) render(); };
+  q.oncompositionend = render;
+  images.onchange = render;
+  window.addEventListener('hashchange', navigate);
+  document.querySelector('#top').onclick = () => window.scrollTo(0, 0);
+  navigate();
 }

@@ -3,53 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fffefa">
   <meta name="description" content="不吃回锅香菜的微博备份，收录 2021 年 8 月至 2026 年 8 月的文字和配图。">
   <title>不吃回锅香菜 · 微博归档</title>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=3">
   <script src="./archive-data.js?v=455.1" defer></script>
-  <script src="./archive.js?v=455.2" defer></script>
+  <script src="./archive.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip" href="#entries">跳到归档正文</a>
   <main class="shell">
     <header class="site-header">
       <h1>不吃回锅香菜的微博归档</h1>
-      <p>2021.08–2026.08 · 455 条微博 · 149 张配图 · <a href="https://weibo.com/u/5770083884">微博主页</a></p>
+      <a href="https://weibo.com/u/5770083884">微博主页 ↗</a>
     </header>
-    <section id="entries" class="archive" aria-labelledby="archive-title" tabindex="-1">
-      <div class="archive-tools">
-        <h2 id="archive-title" class="visually-hidden">时间线</h2>
-        <p id="results-status" role="status" aria-live="polite"></p>
-        <details class="filter-panel" hidden>
-          <summary>搜索与筛选</summary>
-          <form id="filters">
-            <label class="search">关键词 <input type="search" name="q" placeholder="搜索微博正文" autocomplete="off"></label>
-            <label>年份 <select name="year"><option value="">全部年份</option></select></label>
-            <label class="image-filter"><input type="checkbox" name="images">仅看有图</label>
-            <button type="reset">清除筛选</button>
-          </form>
-        </details>
-      </div>
-      <noscript><p>请启用 JavaScript 浏览这份归档。</p></noscript>
-      <ol class="timeline" id="posts"></ol>
+    <p class="summary">2021.08 – 2026.08　·　455 条微博　·　149 张配图</p>
+    <section id="entries" aria-label="微博时间线" tabindex="-1">
+      <nav id="years" aria-label="按年份浏览"></nav>
+      <form id="filters" role="search" hidden>
+        <label class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" name="q" aria-label="搜索微博正文" placeholder="搜索微博" autocomplete="off">
+        </label>
+        <label class="image-filter"><input type="checkbox" name="images">仅看有图</label>
+        <button type="reset" hidden>重置</button>
+        <span id="results-status" role="status"></span>
+      </form>
+      <noscript>请启用 JavaScript 浏览这份归档。</noscript>
+      <ol id="posts" role="list"></ol>
     </section>
   </main>
-  <footer class="shell footer">
-    <p>更新于 <time datetime="2026-12-29">2026.12.29</time></p>
-  </footer>
+  <footer class="shell"><span>更新于 2026.12.29</span><button id="top">回到顶部 ↑</button></footer>
   <template id="post">
-    <li class="timeline-row">
-      <article class="post">
-        <header class="post-meta">
-          <time></time>
+    <li>
+      <article>
+        <header class="meta">
+          <a class="permalink" title="此条归档的链接"><time></time></a>
           <span class="location"></span>
-          <a class="permalink" aria-label="此条归档的链接">#</a>
+          <a class="source">原微博 ↗</a>
         </header>
         <div class="post-body"></div>
-        <ul class="related" aria-label="附带链接" hidden></ul>
+        <ul class="related" aria-label="附带链接"></ul>
       </article>
     </li>
   </template>
+  <dialog id="viewer" aria-label="查看配图">
+    <button class="close" aria-label="关闭" autofocus>×</button>
+    <div class="stage"><img alt=""></div>
+    <div class="controls">
+      <button id="prev" aria-label="上一张">←</button>
+      <span id="counter" role="status"></span>
+      <button id="next" aria-label="下一张">→</button>
+      <a id="original" target="_blank" rel="noopener">查看原图 ↗</a>
+    </div>
+  </dialog>
 </body>
 </html>
