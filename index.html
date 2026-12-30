@@ -6,9 +6,9 @@
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fffefa">
   <meta name="description" content="不吃回锅香菜的微博备份，收录 2021 年 8 月至 2026 年 8 月的文字和配图。">
   <title>不吃回锅香菜 · 微博归档</title>
-  <link rel="stylesheet" href="./style.css?v=6">
+  <link rel="stylesheet" href="./style.css?v=7">
   <script src="./archive-data.js?v=455.1" defer></script>
-  <script src="./archive.js?v=6" defer></script>
+  <script src="./archive.js?v=7" defer></script>
 </head>
 <body>
   <a class="skip" href="#entries">跳到归档正文</a>
@@ -41,13 +41,13 @@
   <template id="post">
     <li>
       <article>
-        <header class="meta">
+        <div class="post-body"></div>
+        <ul class="related" aria-label="附带链接"></ul>
+        <div class="meta">
           <a class="permalink" title="此条归档的链接"><time></time></a>
           <span class="location"></span>
           <a class="source">原微博 ↗</a>
-        </header>
-        <div class="post-body"></div>
-        <ul class="related" aria-label="附带链接"></ul>
+        </div>
       </article>
     </li>
   </template>

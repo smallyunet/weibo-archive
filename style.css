@@ -1,7 +1,9 @@
 :root {
+  --quiet: #70757b;
+  --separator: #e9ebed;
   color-scheme: light dark;
   --paper: #fffefa;
-  --ink: #282723;
+  --ink: #181818;
   --muted: #716e68;
   --rule: #dbd8d0;
   --soft: #f3f1eb;
@@ -9,6 +11,8 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
+    --quiet: #9ba1a9;
+    --separator: #30343a;
     --paper: #191918;
     --ink: #eeeae3;
     --muted: #b4afa6;
@@ -61,13 +65,12 @@ h1 { margin: 0; font-size: clamp(19px, 4.8vw, 25px); line-height: 1.5; font-weig
 #results-status { margin-left: auto; font-variant-numeric: tabular-nums }
 #filters button { color: var(--accent) }
 ol, ul { margin: 0; padding: 0; list-style: none }
-#posts > li { padding: 25px 0 33px; border-bottom: 1px solid var(--rule); scroll-margin-top: 12px }
+#posts > li { padding: 25px 0 33px; border-bottom: 1px solid var(--separator); scroll-margin-top: 12px }
 #posts > li:first-child { padding-top: 15px }
-.meta { gap: 12px; margin-bottom: 8px; font-variant-numeric: tabular-nums }
-.permalink { display: flex; gap: 9px; align-items: center; min-height: 38px; font-weight: 500 }
-.permalink::before { content: ""; background: var(--accent); border-radius: 50%; width: 6px; height: 6px }
+.meta { gap: 12px; margin-top: 10px; font-size: 12px; color: var(--quiet); font-variant-numeric: tabular-nums }
+.permalink { display: flex; align-items: center; min-height: 32px }
 :target .permalink { color: var(--accent) }
-.source { margin-left: auto; font-size: 13px; padding-block: 7px }
+.source { margin-left: auto; font-size: inherit; padding-block: 7px }
 .post-body { font-size: 17px; line-height: 1.85; overflow-wrap: anywhere }
 .post-body p { margin: 0; white-space: pre-wrap }
 .post-body p + p { margin-top: 12px }
@@ -126,7 +129,7 @@ dialog button:hover, dialog a:hover { color: #ffb39d }
   #filters { gap: 4px 12px; font-size: 13px }
   .search { flex: 1 1 108px; min-width: 108px; padding-inline: 9px }
   .search input { font-size: 16px }
-  .meta { gap: 8px; font-size: 13px }
+  .meta { gap: 8px }
   .post-body { font-size: 16px }
   #posts > li { padding: 18px 0 26px }
   footer { font-size: 13px }
@@ -137,11 +140,12 @@ dialog button:hover, dialog a:hover { color: #ffb39d }
 @media (min-width: 960px) {
   .layout {
     display: grid;
-    grid-template-columns: 200px minmax(0, 1fr);
-    column-gap: 40px;
-    border-top: 1px solid var(--rule);
-    margin-top: 20px;
-    padding-top: 24px;
+    /* Keep the feed centered and borrow space from the left margin. */
+    --gutter: clamp(140px, 50vw - 390px, 200px);
+    margin-inline-start: calc(-1 * var(--gutter));
+    grid-template-columns: calc(var(--gutter) - 32px) minmax(0, 1fr);
+    column-gap: 32px;
+    margin-top: 32px;
   }
   .rail {
     position: sticky;
@@ -150,8 +154,7 @@ dialog button:hover, dialog a:hover { color: #ffb39d }
     max-height: calc(100dvh - 48px);
     overflow-y: auto;
     scrollbar-width: thin;
-    padding-right: 30px;
-    border-right: 1px solid var(--rule);
+    padding-right: 4px;
     font-variant-numeric: tabular-nums;
   }
   .rail #years {
@@ -159,7 +162,7 @@ dialog button:hover, dialog a:hover { color: #ffb39d }
     margin: 0;
     border: none;
     overflow: visible;
-    font-size: 15px;
+    font-size: 14px;
   }
   .rail #years > a, .rail .months button {
     display: flex;
@@ -167,37 +170,39 @@ dialog button:hover, dialog a:hover { color: #ffb39d }
     justify-content: space-between;
     width: 100%;
     line-height: 38px;
-    padding: 0 10px 0 16px;
-    color: var(--muted);
+    padding: 0 8px;
+    color: var(--quiet);
     text-decoration: none;
     outline-offset: -2px;
   }
   .rail #years small {
     display: inline;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 400;
   }
   .rail #years a[aria-current] {
-    box-shadow: inset 2px 0 var(--accent);
+    box-shadow: none;
     color: var(--accent);
     font-weight: 650;
     text-decoration: none;
   }
   .rail nav a:hover, .rail .months button:hover { color: var(--accent) }
+  .rail small { opacity: 0 }
+  .rail :is(a, button):is(:hover, :focus-visible) small { opacity: 1 }
   .date-year { display: none }
   .feed { min-width: 0 }
   .months { display: block; margin: 3px 0 9px }
   .rail .months button {
     min-height: 0;
-    padding-left: 32px;
+    padding-left: 23px;
     line-height: 30px;
     font-size: 13px;
   }
   .rail .months button:hover { background: var(--soft) }
-  .shell { width: min(1040px, 100% - 48px) }
+  .shell { width: min(740px, 100% - 320px) }
   .site-header { padding-top: 36px }
-  .summary { margin-bottom: 0 }
+  .summary { margin-bottom: 0; font-size: 13px; color: var(--quiet) }
   #filters { padding: 0 0 4px }
-  .post-body { font-size: 16px; line-height: 1.75 }
-  #posts > li { padding: 20px 0 28px; scroll-margin-top: 20px }
+  .post-body { font-size: 18px; line-height: 1.85 }
+  #posts > li { padding: 30px 0 22px; scroll-margin-top: 20px }
 }
