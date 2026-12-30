@@ -1,8 +1,9 @@
 :root {
   --quiet: #70757b;
-  --separator: #e9ebed;
+  --page: #f6f7f9;
+  --shadow: 0 2px 8px rgba(0, 0, 0, .04);
   color-scheme: light dark;
-  --paper: #fffefa;
+  --paper: #fff;
   --ink: #181818;
   --muted: #716e68;
   --rule: #dbd8d0;
@@ -12,8 +13,9 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --quiet: #9ba1a9;
-    --separator: #30343a;
-    --paper: #191918;
+    --page: #111315;
+    --shadow: 0 2px 8px rgba(0, 0, 0, .16);
+    --paper: #1d1e20;
     --ink: #eeeae3;
     --muted: #b4afa6;
     --rule: #43413d;
@@ -26,7 +28,7 @@
 body {
   margin: 0;
   color: var(--ink);
-  background: var(--paper);
+  background: var(--page);
   font: 16px/1.65 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 .shell { width: min(720px, 100% - 40px); margin-inline: auto }
@@ -56,7 +58,7 @@ h1 { margin: 0; font-size: clamp(19px, 4.8vw, 25px); line-height: 1.5; font-weig
 #years a { flex: none; line-height: 46px; outline-offset: -2px }
 #years [aria-current] { color: var(--accent); box-shadow: inset 0 -2px; font-weight: 650 }
 #filters { gap: 18px; padding: 16px 0 4px; flex-wrap: wrap }
-.search { gap: 8px; padding-inline: 12px; height: 38px; background: var(--soft); border-radius: 8px; width: min(260px, 42%) }
+.search { gap: 8px; padding-inline: 12px; height: 38px; background: var(--paper); border-radius: 8px; width: min(260px, 42%) }
 .search svg { flex: none }
 .search input { flex: 1; color: var(--ink); width: 100% }
 .search input::placeholder { color: var(--muted) }
@@ -65,8 +67,17 @@ h1 { margin: 0; font-size: clamp(19px, 4.8vw, 25px); line-height: 1.5; font-weig
 #results-status { margin-left: auto; font-variant-numeric: tabular-nums }
 #filters button { color: var(--accent) }
 ol, ul { margin: 0; padding: 0; list-style: none }
-#posts > li { padding: 25px 0 33px; border-bottom: 1px solid var(--separator); scroll-margin-top: 12px }
-#posts > li:first-child { padding-top: 15px }
+#posts > li {
+  padding: 28px 32px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  border-radius: 10px;
+  scroll-margin-top: 20px;
+}
+#posts > li + li { margin-top: 20px }
+@media (max-width: 959px) {
+  #posts { margin-top: 16px }
+}
 .meta { gap: 12px; margin-top: 10px; font-size: 12px; color: var(--quiet); font-variant-numeric: tabular-nums }
 .permalink { display: flex; align-items: center; min-height: 32px }
 :target .permalink { color: var(--accent) }
@@ -122,6 +133,9 @@ dialog::backdrop { background: rgb(10 10 10 / 94%) }
 .controls a { margin-left: 12px; padding-block: 10px }
 dialog button:hover, dialog a:hover { color: #ffb39d }
 @media (max-width: 600px) {
+  #posts { margin-inline: -6px }
+  #posts > li { padding: 18px 16px; scroll-margin-top: 12px }
+  #posts > li + li { margin-top: 14px }
   .shell { width: calc(100% - 32px) }
   .site-header { padding-top: 24px; gap: 2px }
   .summary { font-size: 12px; margin: 4px 0 16px; white-space: normal }
@@ -131,7 +145,6 @@ dialog button:hover, dialog a:hover { color: #ffb39d }
   .search input { font-size: 16px }
   .meta { gap: 8px }
   .post-body { font-size: 16px }
-  #posts > li { padding: 18px 0 26px }
   footer { font-size: 13px }
 }
 
@@ -141,7 +154,7 @@ dialog button:hover, dialog a:hover { color: #ffb39d }
   .layout {
     display: grid;
     /* Keep the feed centered and borrow space from the left margin. */
-    --gutter: clamp(140px, 50vw - 390px, 200px);
+    --gutter: clamp(140px, 50vw - 422px, 200px);
     margin-inline-start: calc(-1 * var(--gutter));
     grid-template-columns: calc(var(--gutter) - 32px) minmax(0, 1fr);
     column-gap: 32px;
@@ -199,10 +212,9 @@ dialog button:hover, dialog a:hover { color: #ffb39d }
     font-size: 13px;
   }
   .rail .months button:hover { background: var(--soft) }
-  .shell { width: min(740px, 100% - 320px) }
+  .shell { width: min(804px, 100% - 320px) }
   .site-header { padding-top: 36px }
   .summary { margin-bottom: 0; font-size: 13px; color: var(--quiet) }
-  #filters { padding: 0 0 4px }
+  #filters { padding: 0 0 16px }
   .post-body { font-size: 18px; line-height: 1.85 }
-  #posts > li { padding: 30px 0 22px; scroll-margin-top: 20px }
 }
