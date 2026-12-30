@@ -7,7 +7,8 @@ const statusText = document.querySelector('#results-status');
 const tabs = document.querySelector('#years');
 const viewer = document.querySelector('#viewer');
 const preview = viewer.querySelector('img');
-let year = '';
+const years = [...new Set((Array.isArray(posts) ? posts : []).map(post => post.date.slice(0, 4)))].sort().reverse();
+let year = years[0];
 let photos = [];
 let current = 0;
 
@@ -78,14 +79,14 @@ function makePost(post) {
 function render() {
   const terms = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const matches = posts.filter(post => {
-    if (year && !post.date.startsWith(year)) return false;
+    if (!post.date.startsWith(year)) return false;
     if (images.checked && !post.blocks.some(isPhoto)) return false;
     if (!terms.length) return true;
     const text = post.blocks.map(block => block.text ?? '').join(' ').toLowerCase();
     return terms.every(term => text.includes(term));
   });
   rows.replaceChildren(...matches.map(makePost));
-  form.querySelector('button').hidden = !year && !q.value && !images.checked;
+  form.querySelector('button').hidden = !q.value && !images.checked;
   statusText.textContent = matches.length ? matches.length + ' 条' : '无匹配结果';
 }
 
@@ -101,10 +102,10 @@ function navigate() {
     q.value = '';
     images.checked = false;
   } else {
-    year = /^20\d\d$/.test(id) ? id : '';
+    year = years.includes(id) ? id : years[0];
   }
   for (const tab of tabs.children) {
-    if (tab.hash === '#' + (year || 'all')) {
+    if (tab.hash === '#' + year) {
       tab.setAttribute('aria-current', 'page');
       tab.scrollIntoView({ inline: 'nearest', block: 'nearest' });
     } else tab.removeAttribute('aria-current');
@@ -160,11 +161,10 @@ viewer.ontouchend = event => {
 if (!Array.isArray(posts)) {
   rows.textContent = '归档加载失败，请刷新页面。';
 } else {
-  const years = [...new Set(posts.map(post => post.date.slice(0, 4)))].sort().reverse();
-  for (const value of ['all', ...years]) {
+  for (const value of years) {
     const tab = document.createElement('a');
     tab.href = '#' + value;
-    tab.textContent = value === 'all' ? '全部' : value;
+    tab.textContent = value;
     tabs.append(tab);
   }
   form.hidden = false;
@@ -173,8 +173,7 @@ if (!Array.isArray(posts)) {
     event.preventDefault();
     q.value = '';
     images.checked = false;
-    history.replaceState(null, '', '#all');
-    navigate();
+    render();
   };
   q.oninput = event => { if (!event.isComposing) render(); };
   q.oncompositionend = render;
