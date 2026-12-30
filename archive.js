@@ -18,9 +18,13 @@ const isPhoto = block => block.type === 'image' && block.width > 60;
 function makePost(post) {
   const item = template.content.firstElementChild.cloneNode(true);
   item.id = post.id;
+  item.dataset.month = post.date.slice(5, 7);
   const time = item.querySelector('time');
   time.dateTime = post.date + 'T' + post.time + ':00+08:00';
-  time.textContent = post.date.replaceAll('-', '.') + '　' + post.time;
+  const prefix = document.createElement('span');
+  prefix.className = 'date-year';
+  prefix.textContent = post.date.slice(0, 4) + '.';
+  time.append(prefix, post.date.slice(5).replace('-', '.') + '　' + post.time);
   item.querySelector('.location').textContent = post.location ?? '';
   item.querySelector('.permalink').href = '#' + post.id;
   const body = item.querySelector('.post-body');
@@ -76,6 +80,33 @@ function makePost(post) {
   return item;
 }
 
+// Group the visible posts so a month jump always lands on a matching entry.
+function showMonths(nav, entries) {
+  nav.querySelector('.months')?.remove();
+  const selected = nav.querySelector('a[aria-current]');
+  if (!selected || !entries.length) return;
+  const months = new Map();
+  for (const entry of entries) {
+    const month = entry.dataset.month;
+    if (!months.has(month)) months.set(month, { first: entry, count: 0 });
+    months.get(month).count++;
+  }
+  const group = document.createElement('div');
+  group.className = 'months';
+  for (const [month, { first, count }] of months) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = Number(month) + ' 月';
+    const badge = document.createElement('small');
+    badge.textContent = count;
+    button.append(badge);
+    button.setAttribute('aria-label', Number(month) + ' 月，' + count + ' 条');
+    button.onclick = () => first.scrollIntoView({ block: 'start' });
+    group.append(button);
+  }
+  selected.after(group);
+}
+
 function render() {
   const terms = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const matches = posts.filter(post => {
@@ -86,6 +117,7 @@ function render() {
     return terms.every(term => text.includes(term));
   });
   rows.replaceChildren(...matches.map(makePost));
+  showMonths(tabs, rows.children);
   form.querySelector('button').hidden = !q.value && !images.checked;
   statusText.textContent = matches.length ? matches.length + ' 条' : '无匹配结果';
 }
@@ -104,7 +136,7 @@ function navigate() {
   } else {
     year = years.includes(id) ? id : years[0];
   }
-  for (const tab of tabs.children) {
+  for (const tab of tabs.querySelectorAll('a')) {
     if (tab.hash === '#' + year) {
       tab.setAttribute('aria-current', 'page');
       tab.scrollIntoView({ inline: 'nearest', block: 'nearest' });
@@ -165,6 +197,12 @@ if (!Array.isArray(posts)) {
     const tab = document.createElement('a');
     tab.href = '#' + value;
     tab.textContent = value;
+    const count = document.createElement('small');
+    count.textContent = posts.filter(post => post.date.startsWith(value)).length;
+    tab.append(count);
+    tab.onclick = () => {
+      if (matchMedia('(min-width: 960px)').matches) window.scrollTo(0, 0);
+    };
     tabs.append(tab);
   }
   form.hidden = false;
