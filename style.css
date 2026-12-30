@@ -68,7 +68,7 @@ h1 { margin: 0; font-size: clamp(19px, 4.8vw, 25px); line-height: 1.5; font-weig
 #filters button { color: var(--accent) }
 ol, ul { margin: 0; padding: 0; list-style: none }
 #posts > li {
-  padding: 28px 32px;
+  padding: 24px 28px;
   background: var(--paper);
   box-shadow: var(--shadow);
   border-radius: 10px;
@@ -82,7 +82,7 @@ ol, ul { margin: 0; padding: 0; list-style: none }
 .permalink { display: flex; align-items: center; min-height: 32px }
 :target .permalink { color: var(--accent) }
 .source { margin-left: auto; font-size: inherit; padding-block: 7px }
-.post-body { font-size: 17px; line-height: 1.85; overflow-wrap: anywhere }
+.post-body { font-size: 16px; line-height: 1.8; overflow-wrap: anywhere }
 .post-body p { margin: 0; white-space: pre-wrap }
 .post-body p + p { margin-top: 12px }
 .quote { padding-left: 15px; border-left: 2px solid var(--rule); font-size: .94em; color: var(--muted) }
@@ -144,7 +144,6 @@ dialog button:hover, dialog a:hover { color: #ffb39d }
   .search { flex: 1 1 108px; min-width: 108px; padding-inline: 9px }
   .search input { font-size: 16px }
   .meta { gap: 8px }
-  .post-body { font-size: 16px }
   footer { font-size: 13px }
 }
 
@@ -216,5 +215,4 @@ dialog button:hover, dialog a:hover { color: #ffb39d }
   .site-header { padding-top: 36px }
   .summary { margin-bottom: 0; font-size: 13px; color: var(--quiet) }
   #filters { padding: 0 0 16px }
-  .post-body { font-size: 18px; line-height: 1.85 }
 }
